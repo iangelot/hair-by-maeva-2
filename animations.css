@@ -114,10 +114,39 @@
   transition-duration: 0.35s;
 }
 
-/* Prevent mobile touch-scroll lock caused by html/body overflow-x: hidden */
+/* Prevent mobile touch-scroll lock and browser scroll-anchoring jumps on reload */
 html,
 body {
   overflow-x: clip;
+  overflow-anchor: none;
+}
+
+/* Match BOOK NOW catalog buttons to START BOOKING pill style without changing card size */
+.service-book {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.service-book:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  box-shadow: 0 6px 16px rgba(77, 44, 46, 0.18);
+}
+
+.service-book:active {
+  transform: scale(0.97);
 }
 
 /* 4. Tactile micro-animations on buttons, cards, gallery, and accordions */

@@ -445,7 +445,7 @@ async function loadPublicContent() {
           bookBtn.className = 'service-book';
           bookBtn.dataset.service = service.name;
           bookBtn.dataset.bound = 'true';
-          bookBtn.innerHTML = 'BOOK NOW <span>↗</span>';
+          bookBtn.textContent = 'BOOK NOW';
           bookBtn.addEventListener('click', (e) => {
             e.preventDefault();
             triggerBooking('service-card', bookBtn.dataset.service);
@@ -722,10 +722,16 @@ window.addEventListener('resize', () => {
   }
 });
 
-if ('scrollRestoration' in history && !window.location.hash) {
-  history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
-}
+const forceTopOnReload = () => {
+  if (!window.location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+};
+
+forceTopOnReload();
+window.addEventListener('pageshow', forceTopOnReload);
+window.addEventListener('load', forceTopOnReload);
 
 observeScrollReveals();
 loadPublicContent();
