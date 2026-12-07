@@ -117,8 +117,12 @@
 /* Prevent mobile touch-scroll lock and browser scroll-anchoring jumps on reload */
 html,
 body {
-  overflow-x: clip;
+  overflow-x: visible;
   overflow-anchor: none;
+}
+
+.site-shell {
+  overflow-x: clip;
 }
 
 /* Match BOOK NOW catalog buttons to START BOOKING pill style without changing card size */

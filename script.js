@@ -4,7 +4,17 @@ const drawerClose = document.querySelector('.drawer-close');
 const setDrawer = (open) => { drawer.classList.toggle('open', open); menuButton.setAttribute('aria-expanded', String(open)); };
 menuButton.addEventListener('click', () => setDrawer(true));
 drawerClose.addEventListener('click', () => setDrawer(false));
-drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+  setDrawer(false);
+  const href = a.getAttribute('href') || '';
+  if (href.startsWith('#') && href !== '#booking') {
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+}));
 
 document.querySelectorAll('.filter').forEach((btn) => btn.addEventListener('click', () => {
   document.querySelectorAll('.filter').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', String(b === btn)); });
@@ -723,13 +733,19 @@ window.addEventListener('resize', () => {
   }
 });
 
+const navEntry = typeof performance !== 'undefined' ? performance.getEntriesByType?.('navigation')?.[0] : null;
+const isPageReload = navEntry?.type === 'reload' || (typeof performance !== 'undefined' && performance.navigation?.type === 1);
+if (isPageReload && window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
 let userInteractedSinceLoad = false;
 ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((evt) => {
   window.addEventListener(evt, () => { userInteractedSinceLoad = true; }, { once: true, passive: true });
 });
 
 const forceTopOnReload = () => {
-  if (userInteractedSinceLoad || window.location.hash) return;
+  if (userInteractedSinceLoad || (!isPageReload && window.location.hash)) return;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const html = document.documentElement;
   const prevBehavior = html.style.scrollBehavior;
