@@ -722,5 +722,10 @@ window.addEventListener('resize', () => {
   }
 });
 
+if ('scrollRestoration' in history && !window.location.hash) {
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
 observeScrollReveals();
 loadPublicContent();

@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="deploy-assets.css" />
     <link rel="stylesheet" href="animations.css" />
     <script>
+      if ('scrollRestoration' in history && !window.location.hash) {
+        history.scrollRestoration = 'manual';
+      }
       (function () {
         var ua = navigator.userAgent || '';
         var isTabletUa = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
