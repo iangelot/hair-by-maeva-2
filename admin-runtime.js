@@ -1086,7 +1086,7 @@
     if (elPolTit) elPolTit.value = policies.title || '';
     if (elBkEye) elBkEye.value = booking.eyebrow || '';
     if (elBkTit) elBkTit.value = booking.title || '';
-    if (elBkBtn) elBkBtn.value = booking.buttonText || 'START BOOKING ↗';
+    if (elBkBtn) elBkBtn.value = booking.buttonText || 'START BOOKING';
 
     // Contact & Footer
     const elCity = document.getElementById('contact-city');
@@ -1185,7 +1185,7 @@
             content: {
               eyebrow: document.getElementById('heading-booking-eyebrow')?.value || '',
               title: document.getElementById('heading-booking-title')?.value || '',
-              buttonText: document.getElementById('heading-booking-btn')?.value || 'START BOOKING ↗'
+              buttonText: document.getElementById('heading-booking-btn')?.value || 'START BOOKING'
             },
             order: 5
           }

@@ -580,7 +580,7 @@ async function loadPublicContent() {
       if (panel) {
         if (bookingSection.content.eyebrow) panel.querySelector('.eyebrow').textContent = bookingSection.content.eyebrow;
         if (bookingSection.content.title) panel.querySelector('h2').innerHTML = renderFormattedHeading(bookingSection.content.title);
-        if (bookingSection.content.buttonText) panel.querySelector('button').innerHTML = `${bookingSection.content.buttonText} <span>↗</span>`;
+        if (bookingSection.content.buttonText) panel.querySelector('button').textContent = bookingSection.content.buttonText.replace(/\s*↗\s*$/, '');
       }
     }
 
