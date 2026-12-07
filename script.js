@@ -666,6 +666,61 @@ async function loadPublicContent() {
     }
   } catch (error) {
     console.warn('Using offline fallback content:', error);
+  } finally {
+    observeScrollReveals();
   }
 }
+
+let revealObserver = null;
+const observeScrollReveals = () => {
+  const groups = [
+    { selector: '.section-heading', step: 0 },
+    { selector: '.filter-row', step: 0 },
+    { selector: '.service-card', step: 65 },
+    { selector: '.gallery-tile', step: 55 },
+    { selector: '.policy-list details', step: 60 },
+    { selector: '.contact-copy, .contact-note', step: 80 },
+    { selector: '.booking-panel > div, #start-booking', step: 80 },
+    { selector: 'footer', step: 0 }
+  ];
+
+  groups.forEach(({ selector, step }) => {
+    document.querySelectorAll(selector).forEach((el, idx) => {
+      if (!el.hasAttribute('data-reveal')) {
+        el.setAttribute('data-reveal', '');
+      }
+      if (step > 0) {
+        el.style.setProperty('--reveal-delay', `${Math.min(idx * step, 280)}ms`);
+      }
+    });
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+    );
+  }
+
+  document.querySelectorAll('[data-reveal]').forEach((el) => {
+    revealObserver.observe(el);
+  });
+};
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 600) {
+    window.location.replace('mobile-only.html');
+  }
+});
+
+observeScrollReveals();
 loadPublicContent();

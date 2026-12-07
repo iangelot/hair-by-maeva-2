@@ -15,6 +15,17 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="figma-overrides.css" />
     <link rel="stylesheet" href="deploy-assets.css" />
+    <link rel="stylesheet" href="animations.css" />
+    <script>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var isTabletUa = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+        var isDesktopUa = /Macintosh|Windows NT|X11|CrOS/i.test(ua) && !/Mobile|iPhone|iPod/i.test(ua);
+        if (window.innerWidth >= 600 || isTabletUa || isDesktopUa) {
+          window.location.replace('mobile-only.html');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div class="site-shell">

@@ -1,0 +1,264 @@
+/* Editorial motion system matching the menu drawer curve: cubic-bezier(.77, 0, .18, 1) */
+:root {
+  --ease-reveal: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Menu button & staggered drawer link reveal */
+.menu-button {
+  transition: transform 0.35s var(--ease-reveal), opacity 0.25s ease;
+}
+.menu-button:active {
+  transform: scale(0.9);
+}
+.menu-button span {
+  transition: transform 0.4s var(--ease-reveal), opacity 0.3s ease;
+  transform-origin: center;
+}
+.menu-button[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.menu-button[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nav-drawer a {
+  opacity: 0;
+  transform: translateX(22px);
+  transition: opacity 0.45s var(--ease-reveal), transform 0.5s var(--ease-reveal), color 0.25s ease;
+}
+.nav-drawer.open a {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav-drawer.open a:nth-of-type(1) { transition-delay: 0.08s; }
+.nav-drawer.open a:nth-of-type(2) { transition-delay: 0.12s; }
+.nav-drawer.open a:nth-of-type(3) { transition-delay: 0.16s; }
+.nav-drawer.open a:nth-of-type(4) { transition-delay: 0.20s; }
+.nav-drawer.open a:nth-of-type(5) { transition-delay: 0.24s; }
+.nav-drawer.open a:nth-of-type(6) { transition-delay: 0.28s; }
+.nav-drawer.open a:nth-of-type(7) { transition-delay: 0.32s; }
+.nav-drawer a:active {
+  transform: scale(0.97);
+}
+
+/* 2. Hero entrance & subtle living motion */
+@keyframes heroSettle {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes arrowBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-image {
+  animation: heroSettle 1.5s var(--ease-reveal) both;
+}
+.hero-mark {
+  animation: heroRise 0.75s var(--ease-reveal) 0.08s both;
+}
+.hero-copy h1 {
+  animation: heroRise 0.85s var(--ease-reveal) 0.16s both;
+}
+.hero-copy > p {
+  animation: heroRise 0.85s var(--ease-reveal) 0.26s both;
+}
+.hero-actions {
+  animation: heroRise 0.85s var(--ease-reveal) 0.36s both;
+}
+.text-link span {
+  display: inline-block;
+  animation: arrowBob 2.4s ease-in-out infinite;
+}
+
+/* 3. Bidirectional scroll reveal (works scrolling down AND scrolling up) */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.72s var(--ease-reveal),
+    transform 0.72s var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Reset delay when leaving so scrolling out feels crisp */
+[data-reveal]:not(.is-visible) {
+  transition-delay: 0ms;
+  transition-duration: 0.45s;
+}
+
+/* 4. Tactile micro-animations on buttons, cards, gallery, and accordions */
+.pill,
+.filter,
+.service-book,
+.modal-next,
+.modal-options button,
+.length-grid button,
+.time-option,
+.payment-method-option {
+  transition:
+    transform 0.35s var(--ease-reveal),
+    background-color 0.35s var(--ease-reveal),
+    color 0.35s var(--ease-reveal),
+    border-color 0.35s var(--ease-reveal),
+    box-shadow 0.35s var(--ease-reveal);
+}
+
+.pill:active,
+.filter:active,
+.modal-next:active,
+.modal-options button:active,
+.length-grid button:active,
+.time-option:active,
+.payment-method-option:active {
+  transform: scale(0.97);
+}
+
+.pill-dark:hover {
+  box-shadow: 0 8px 22px rgba(77, 44, 46, 0.2);
+}
+
+.service-book span {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-reveal);
+}
+.service-card:active .service-book span,
+.service-book:hover span {
+  transform: translate(2px, -2px);
+}
+
+.service-card {
+  transition: transform 0.45s var(--ease-reveal), box-shadow 0.45s var(--ease-reveal), border-color 0.35s ease;
+}
+.service-card:active {
+  transform: scale(0.99);
+}
+.service-image {
+  transition: transform 0.6s var(--ease-reveal);
+}
+.service-card:hover .service-image,
+.service-card:active .service-image {
+  transform: scale(1.03);
+}
+
+.gallery-tile {
+  transition: transform 0.5s var(--ease-reveal), box-shadow 0.5s var(--ease-reveal);
+}
+.gallery-tile img {
+  transition: transform 0.65s var(--ease-reveal);
+}
+.gallery-tile:hover img,
+.gallery-tile:active img {
+  transform: scale(1.035);
+}
+
+/* Policy accordion smooth +/- rotation and content reveal */
+.policy-list details summary {
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.policy-list details summary span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-reveal);
+}
+.policy-list details[open] summary span {
+  transform: rotate(45deg);
+}
+@keyframes policyFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.policy-list details[open] p {
+  animation: policyFade 0.4s var(--ease-reveal) both;
+}
+
+/* Booking modal entrance & step transitions */
+.modal-backdrop {
+  transition: opacity 0.35s var(--ease-reveal);
+}
+.modal-backdrop.open .booking-modal {
+  animation: modalSlideUp 0.48s var(--ease-reveal) both;
+}
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.modal-step:not(.hidden),
+.modal-success:not(.hidden) {
+  animation: stepFadeIn 0.42s var(--ease-reveal) both;
+}
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-mark,
+  .hero-copy h1,
+  .hero-copy > p,
+  .hero-actions,
+  .text-link span,
+  .modal-backdrop.open .booking-modal,
+  .modal-step:not(.hidden),
+  .modal-success:not(.hidden),
+  .policy-list details[open] p {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nav-drawer a {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
