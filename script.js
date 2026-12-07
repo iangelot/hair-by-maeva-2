@@ -668,6 +668,7 @@ async function loadPublicContent() {
     console.warn('Using offline fallback content:', error);
   } finally {
     observeScrollReveals();
+    forceTopOnReload();
   }
 }
 
@@ -722,16 +723,35 @@ window.addEventListener('resize', () => {
   }
 });
 
+let userInteractedSinceLoad = false;
+['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach((evt) => {
+  window.addEventListener(evt, () => { userInteractedSinceLoad = true; }, { once: true, passive: true });
+});
+
 const forceTopOnReload = () => {
-  if (!window.location.hash) {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }
+  if (userInteractedSinceLoad || window.location.hash) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const html = document.documentElement;
+  const prevBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  html.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => {
+    html.style.scrollBehavior = prevBehavior;
+  });
 };
 
 forceTopOnReload();
-window.addEventListener('pageshow', forceTopOnReload);
-window.addEventListener('load', forceTopOnReload);
+window.addEventListener('DOMContentLoaded', forceTopOnReload);
+window.addEventListener('pageshow', () => {
+  forceTopOnReload();
+  setTimeout(forceTopOnReload, 0);
+});
+window.addEventListener('load', () => {
+  forceTopOnReload();
+  setTimeout(forceTopOnReload, 0);
+});
 
 observeScrollReveals();
 loadPublicContent();
