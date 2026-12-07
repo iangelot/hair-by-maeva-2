@@ -162,7 +162,7 @@ document.querySelectorAll('.modal-step').forEach((step) => {
 });
 const showStep = (step) => { document.querySelectorAll('.modal-step').forEach((el) => el.classList.toggle('hidden', el.dataset.step !== step)); document.querySelector('.modal-success').classList.add('hidden'); };
 document.querySelector('.booking-modal').addEventListener('click', (event) => { const back = event.target.closest('[data-back]'); if (!back) return; if (back.dataset.back === 'service' && selected.entryPoint === 'service-card') { closeModal(); return; } showStep(back.dataset.back); });
-const USE_ACUITY_BOOKING = true; // Toggle to false at any time to instantly switch back to native multi-step booking modal
+const USE_ACUITY_BOOKING = false; // Toggle to true at any time to switch to Acuity Scheduling
 const ACUITY_OWNER_ID = '40415399';
 const ACUITY_BASE_URL = `https://app.acuityscheduling.com/schedule.php?owner=${ACUITY_OWNER_ID}`;
 
@@ -303,7 +303,7 @@ document.querySelector('#contact-form').addEventListener('submit', async (e) => 
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (acuityModal?.classList.contains('open')) { closeAcuityModal(); return; }
+    if (typeof acuityModal !== 'undefined' && acuityModal?.classList.contains('open')) { closeAcuityModal(); return; }
     if (modal.classList.contains('open')) { closeModal(); return; }
   }
   if (!modal.classList.contains('open')) return;
